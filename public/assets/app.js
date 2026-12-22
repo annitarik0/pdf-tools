@@ -446,10 +446,12 @@
     elList.innerHTML = ''; elResult.hidden = true; setStatus('');
     elOpts.innerHTML = '';
     if (current.options && !current.custom) current.options(elOpts);
+    document.body.classList.add('tool-open');
     window.scrollTo(0, 0);
   }
   function showHome() {
     current = null; files = [];
+    document.body.classList.remove('tool-open');
     $('#view-workspace').hidden = true; $('#view-home').hidden = false;
   }
   function route() {
@@ -462,9 +464,9 @@
   function buildGrid() {
     const grid = $('#tool-grid');
     grid.innerHTML = '';
-    TOOLS.forEach((t) => {
+    TOOLS.forEach((t, i) => {
       const card = document.createElement('a');
-      card.className = 'tool-card'; card.href = '#/' + t.id;
+      card.className = 'tool-card'; card.href = '#/' + t.id; card.style.setProperty('--i', i);
       card.innerHTML = `<span class="tool-ico">${t.icon}</span><h3>${t.name}</h3><p>${t.desc}</p>`;
       grid.append(card);
     });
@@ -480,15 +482,11 @@
   elRun.addEventListener('click', runTool);
   $('#back-link').addEventListener('click', () => { location.hash = '#/'; });
 
-  /* ---------- theme ---------- */
-  const applyTheme = (t) => { document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('pt-theme', t); } catch (e) {} };
-  (() => { let t; try { t = localStorage.getItem('pt-theme'); } catch (e) {} if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; applyTheme(t); })();
-  $('#theme-toggle').addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
-
   /* ---------- github link ---------- */
   const REPO_URL = 'https://github.com/annitarik0/pdf-tools';
   if (REPO_URL) ['#gh-link', '#gh-link-foot'].forEach((s) => { const a = $(s); if (a) { a.href = REPO_URL; a.hidden = false; } });
 
   buildGrid();
   route();
+  requestAnimationFrame(() => document.body.classList.add('ready'));
 })();
