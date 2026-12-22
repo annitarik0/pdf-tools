@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PDF Tools — every PDF tool, 100% in your browser</title>
+  <meta name="description" content="Merge, split, rotate, compress and convert PDFs — all in your browser. Your files never leave your device. Free, private, no sign-up.">
+  <meta name="theme-color" content="#0b0b12">
+  <meta property="og:title" content="PDF Tools — private, in-browser PDF utilities">
+  <meta property="og:description" content="Merge, split, rotate, compress and convert PDFs. 100% in your browser — files never uploaded.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='15' fill='%236b4eff'/><path d='M20 15h17l9 9v25a0 0 0 0 1 0 0H20a0 0 0 0 1 0 0Z' fill='none' stroke='white' stroke-width='3.5' stroke-linejoin='round'/><path d='M37 15v9h9' fill='none' stroke='white' stroke-width='3.5' stroke-linejoin='round'/><text x='32' y='45' font-family='Arial' font-size='11' font-weight='700' fill='white' text-anchor='middle'>PDF</text></svg>">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#/" aria-label="PDF Tools home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 2h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name">PDF<b>Tools</b></span>
+    </a>
+    <div class="header-right">
+      <span class="pill pill-privacy" title="All processing happens on your device"><span class="dot"></span> 100% in your browser</span>
+      <a class="pill pill-ghost" id="gh-link" href="#" target="_blank" rel="noopener" hidden>GitHub ↗</a>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="home" id="view-home">
+      <div class="hero">
+        <h1>Every PDF tool you need.<br><span class="accent">None of your files leave this page.</span></h1>
+        <p class="hero-sub">Merge, split, rotate, compress and convert PDFs right here. Everything runs in your browser — nothing is uploaded, nothing is stored, nothing is seen. Free, no sign-up.</p>
+        <div class="hero-trust">
+          <span>🔒 Private by design</span><span>⚡ Instant, offline-capable</span><span>∅ No account, no limits</span>
+        </div>
+      </div>
+      <div class="tool-grid" id="tool-grid"><!-- filled by app.js --></div>
+      <p class="home-note">Your documents are processed locally with open-source libraries. Close the tab and they're gone.</p>
+    </section>
+
+    <!-- WORKSPACE -->
+    <section class="workspace" id="view-workspace" hidden>
+      <button class="back-link" id="back-link">← All tools</button>
+      <div class="ws-head">
+        <div class="ws-icon" id="ws-icon" aria-hidden="true"></div>
+        <div>
+          <h2 id="ws-title"></h2>
+          <p id="ws-desc"></p>
+        </div>
+      </div>
+
+      <label class="dropzone" id="dropzone" tabindex="0">
+        <input type="file" id="file-input" hidden>
+        <div class="dz-inner">
+          <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 15V4m0 0 4 4m-4-4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <strong id="dz-primary">Drop files here or click to browse</strong>
+          <span id="dz-hint" class="dz-hint"></span>
+        </div>
+      </label>
+
+      <div class="filelist" id="filelist"></div>
+      <div class="options" id="options"></div>
+
+      <div class="ws-actions">
+        <button class="btn-primary" id="run-btn" disabled>Process</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="result" id="result" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>PDF<b>Tools</b></strong> — a private, in-browser PDF toolkit.
+      <span class="muted">Files are processed on your device and never uploaded.</span>
+    </div>
+    <div class="footer-links">
+      <a id="gh-link-foot" href="#" target="_blank" rel="noopener" hidden>Source on GitHub</a>
+      <span class="muted">Built with pdf-lib &amp; pdf.js</span>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/pdf-lib.min.js"></script>
+  <script src="assets/vendor/jszip.min.js"></script>
+  <script src="assets/vendor/pdf.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
