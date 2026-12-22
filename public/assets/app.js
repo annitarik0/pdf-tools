@@ -341,8 +341,51 @@
         return { blob: new Blob([bytes], { type: 'application/pdf' }), name: `${baseName(files[0].name)}-numbered.pdf` };
       },
     },
+    {
+      id: 'watermark', name: 'Watermark', desc: 'Stamp text across every page — diagonal or straight, at your opacity.',
+      icon: icon('<rect x="4" y="4" width="16" height="16" rx="1.5" opacity=".3"/><path d="m8 16 8-8M10 14l4-4"/>'),
+      accept: '.pdf,application/pdf', multiple: false,
+      options: (host) => host.insertAdjacentHTML('beforeend', `
+        <div class="opt-grid">
+          <div class="opt" style="flex:1 1 220px"><label for="wtext">Watermark text</label><input type="text" id="wtext" value="CONFIDENTIAL"></div>
+          <div class="opt"><label for="wsize">Size</label><input type="number" id="wsize" value="54" min="8" max="240" style="min-width:88px"></div>
+          <div class="opt"><label for="wop">Opacity %</label><input type="number" id="wop" value="22" min="5" max="100" style="min-width:88px"></div>
+          <div class="opt"><span class="opt-label">Angle</span>
+            <div class="seg">
+              <label><input type="radio" name="wang" value="45" checked><span>Diagonal</span></label>
+              <label><input type="radio" name="wang" value="0"><span>Straight</span></label>
+            </div>
+          </div>
+        </div>`),
+      btn: 'Add watermark',
+      async run(files) {
+        const doc = await PDFDocument.load(await files[0].arrayBuffer(), { ignoreEncryption: true });
+        const font = await doc.embedFont(StandardFonts.HelveticaBold);
+        const text = $('#wtext').value || 'WATERMARK';
+        const size = +$('#wsize').value || 54;
+        const op = Math.min(1, Math.max(0.05, (+$('#wop').value || 22) / 100));
+        const deg = +$('input[name=wang]:checked').value, a = deg * Math.PI / 180;
+        doc.getPages().forEach((page) => {
+          const { width, height } = page.getSize();
+          const tw = font.widthOfTextAtSize(text, size);
+          const x = width / 2 - (tw / 2) * Math.cos(a);
+          const y = height / 2 - (tw / 2) * Math.sin(a) - size / 3;
+          page.drawText(text, { x, y, size, font, color: rgb(0.5, 0.5, 0.55), opacity: op, rotate: degrees(deg) });
+        });
+        const bytes = await doc.save();
+        return { blob: new Blob([bytes], { type: 'application/pdf' }), name: `${baseName(files[0].name)}-watermarked.pdf` };
+      },
+    },
   ];
   const TOOL_MAP = Object.fromEntries(TOOLS.map((t) => [t.id, t]));
+  const META = {
+    merge: { cat: 'organize', color: '#e5533d' }, split: { cat: 'organize', color: '#f0592b' },
+    compress: { cat: 'optimize', color: '#22b07d' }, rotate: { cat: 'organize', color: '#4b7bff' },
+    organize: { cat: 'organize', color: '#ff8a3d' }, img2pdf: { cat: 'convert', color: '#f5b02e' },
+    pdf2jpg: { cat: 'convert', color: '#17a673' }, numbers: { cat: 'edit', color: '#7b61ff' },
+    watermark: { cat: 'edit', color: '#15b5c4' },
+  };
+  const CATS = [{ id: 'all', name: 'All tools' }, { id: 'organize', name: 'Organize' }, { id: 'optimize', name: 'Optimize' }, { id: 'convert', name: 'Convert' }, { id: 'edit', name: 'Edit' }];
 
   /* ---------- sortable (native drag) ---------- */
   function makeSortable(container) {
@@ -437,6 +480,7 @@
     if (!current) { location.hash = '#/'; return; }
     $('#view-home').hidden = true; $('#view-workspace').hidden = false;
     $('#ws-icon').innerHTML = current.icon;
+    $('#ws-icon').style.setProperty('--tc', (META[current.id] || {}).color || 'var(--red)');
     $('#ws-title').textContent = current.name;
     $('#ws-desc').textContent = current.desc;
     $('#dz-primary').textContent = 'Drop files here or click to browse';
@@ -464,11 +508,30 @@
   function buildGrid() {
     const grid = $('#tool-grid');
     grid.innerHTML = '';
-    TOOLS.forEach((t, i) => {
+    TOOLS.forEach((t) => {
+      const m = META[t.id] || {};
       const card = document.createElement('a');
-      card.className = 'tool-card'; card.href = '#/' + t.id; card.style.setProperty('--i', i);
+      card.className = 'tool-card'; card.href = '#/' + t.id;
+      card.dataset.cat = m.cat || 'all';
+      card.style.setProperty('--tc', m.color || 'var(--red)');
       card.innerHTML = `<span class="tool-ico">${t.icon}</span><h3>${t.name}</h3><p>${t.desc}</p>`;
       grid.append(card);
+    });
+    buildCats();
+  }
+
+  function buildCats() {
+    const host = $('#cats'); if (!host) return;
+    host.innerHTML = '';
+    CATS.forEach((c, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'cat' + (i === 0 ? ' active' : '');
+      b.textContent = c.name; b.dataset.cat = c.id;
+      b.addEventListener('click', () => {
+        $$('.cat', host).forEach((x) => x.classList.toggle('active', x === b));
+        $$('#tool-grid .tool-card').forEach((card) => card.classList.toggle('is-hidden', c.id !== 'all' && card.dataset.cat !== c.id));
+      });
+      host.append(b);
     });
   }
 

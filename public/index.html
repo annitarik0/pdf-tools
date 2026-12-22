@@ -5,17 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PDF Tools — every PDF tool, 100% in your browser</title>
   <meta name="description" content="Merge, split, rotate, compress and convert PDFs — all in your browser. Your files never leave your device. Free, private, no sign-up.">
-  <meta name="theme-color" content="#0b0b12">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="PDF Tools — private, in-browser PDF utilities">
   <meta property="og:description" content="Merge, split, rotate, compress and convert PDFs. 100% in your browser — files never uploaded.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='15' fill='%236b4eff'/><path d='M20 15h17l9 9v25a0 0 0 0 1 0 0H20a0 0 0 0 1 0 0Z' fill='none' stroke='white' stroke-width='3.5' stroke-linejoin='round'/><path d='M37 15v9h9' fill='none' stroke='white' stroke-width='3.5' stroke-linejoin='round'/><text x='32' y='45' font-family='Arial' font-size='11' font-weight='700' fill='white' text-anchor='middle'>PDF</text></svg>">
   <link rel="stylesheet" href="assets/styles.css">
-  <link rel="stylesheet" href="assets/fonts/instrument.css">
 </head>
 <body>
-  <canvas id="bg" aria-hidden="true"></canvas>
-  <div class="vignette" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#/" aria-label="PDF Tools home">
       <span class="brand-mark" aria-hidden="true">
@@ -23,6 +20,12 @@
       </span>
       <span class="brand-name">PDF<b>Tools</b></span>
     </a>
+    <nav class="header-nav" aria-label="Quick tools">
+      <a href="#/merge">Merge</a>
+      <a href="#/split">Split</a>
+      <a href="#/compress">Compress</a>
+      <a href="#/">All tools</a>
+    </nav>
     <div class="header-right">
       <span class="pill pill-privacy" title="All processing happens on your device"><span class="dot"></span> 100% in your browser</span>
       <a class="pill pill-ghost" id="gh-link" href="#" target="_blank" rel="noopener" hidden>GitHub ↗</a>
@@ -33,12 +36,11 @@
     <!-- HOME -->
     <section class="home" id="view-home">
       <div class="hero">
-        <h1 data-reveal style="--d:60">Every PDF tool you need,<br><span class="serif">none of it leaves your device.</span></h1>
-        <p class="hero-sub" data-reveal style="--d:200">Merge, split, rotate, compress and convert PDFs right here. Everything runs in your browser — nothing is uploaded, nothing is stored, nothing is seen. Free, no sign-up.</p>
-        <div class="hero-trust" data-reveal style="--d:320">
-          <span>🔒 Private by design</span><span>⚡ Instant, offline-capable</span><span>∅ No account, no limits</span>
-        </div>
+        <h1>Every tool you need to work with PDFs — <span class="accent">privately</span>.</h1>
+        <p class="hero-sub">Every PDF tool at your fingertips: merge, split, compress, rotate, convert and more. 100% free — and 100% in your browser, so your files never leave your device.</p>
+        <div class="hero-trust"><span>🔒 Private by design</span><span>⚡ Instant &amp; free</span><span>∅ No account, no limits</span></div>
       </div>
+      <div class="cats" id="cats"><!-- filled by app.js --></div>
       <div class="tool-grid" id="tool-grid"><!-- filled by app.js --></div>
       <p class="home-note">Your documents are processed locally with open-source libraries. Close the tab and they're gone.</p>
     </section>
@@ -89,8 +91,6 @@
   <script src="assets/vendor/pdf-lib.min.js"></script>
   <script src="assets/vendor/jszip.min.js"></script>
   <script src="assets/vendor/pdf.min.js"></script>
-  <script src="assets/vendor/three.min.js"></script>
-  <script src="assets/scene.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
